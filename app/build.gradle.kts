@@ -87,10 +87,6 @@ android {
         viewBinding = true
     }
 
-
-    testOptions {
-        unitTests.isIncludeAndroidResources = true
-    }
 }
 
 // Media3 1.5+ AARs declare minCompileSdk 35; product is AOSP 14 (API 34).
@@ -166,8 +162,6 @@ dependencies {
     implementation("jp.wasabeef:glide-transformations:4.3.0")
 
     testImplementation(libs.junit)
-    testImplementation(libs.androidx.test.core)
-    testImplementation(libs.robolectric)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }

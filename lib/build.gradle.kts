@@ -39,7 +39,6 @@ dependencies {
     implementation(libs.flexbox)
     implementation("com.github.albfernandez:juniversalchardet:2.5.0")
 
-    testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 }
