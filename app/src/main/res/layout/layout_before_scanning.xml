@@ -45,7 +45,7 @@
                 android:inputType="number"
                 android:minWidth="30dp"
                 android:singleLine="true"
-                android:text="60"
+                android:text="@string/sample_text_60_e6c3d"
                 android:textColor="?attr/couiColorPrimaryNeutral"
                 android:textCursorDrawable="@null"
                 android:textSize="16sp" />
@@ -102,7 +102,7 @@
                 android:inputType="number"
                 android:minWidth="30dp"
                 android:singleLine="true"
-                android:text="50"
+                android:text="@string/sample_text_50_e1822"
                 android:textColor="?attr/couiColorPrimaryNeutral"
                 android:textCursorDrawable="@null"
                 android:textSize="16sp" />

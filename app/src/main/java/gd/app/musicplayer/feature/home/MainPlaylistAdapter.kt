@@ -257,7 +257,7 @@ class MainPlaylistAdapter(
             mainItemBanner.visibility = View.GONE
             mainItemName.text = null
             mainItemExtra.text = null
-            root.contentDescription = "Create playlist"
+            root.contentDescription = root.context.getString(R.string.create_playlist)
 
             Glide.with(mainItemImage).clear(mainItemImage)
             mainItemImage.scaleType = android.widget.ImageView.ScaleType.CENTER_CROP

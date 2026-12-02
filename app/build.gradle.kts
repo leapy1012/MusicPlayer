@@ -16,8 +16,8 @@ plugins {
 //   framework-minus-apex_intermediates/classes-header.jar -> framework.jar
 //   dream-framework_intermediates/classes-header.jar -> dream-framework.jar
 val platformFrameworkApis = files(
-    rootProject.file("prebuilts/platform/framework.jar"),
-    rootProject.file("prebuilts/platform/dream-framework.jar"),
+    rootProject.file("libs/framework.jar"),
+    rootProject.file("libs/dream-framework.jar"),
 )
 
 val localSigningFile = rootProject.file("keystore.properties")
@@ -45,8 +45,9 @@ android {
         versionCode = 1
         versionName = "1.0"
 
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
+}
 
     signingConfigs {
         create("platform") {
@@ -70,10 +71,6 @@ android {
             isMinifyEnabled = false
             // Leapy end
 
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
             signingConfig = signingConfigs.getByName("platform")
         }
     }
@@ -89,6 +86,8 @@ android {
     buildFeatures {
         viewBinding = true
     }
+
+
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
@@ -160,24 +159,18 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     kapt(libs.hilt.compiler)
     ksp(libs.androidx.room.compiler)
-    testImplementation(libs.junit)
-    testImplementation(libs.androidx.test.core)
-    testImplementation(libs.robolectric)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
     implementation(project(":lib"))
     implementation("com.pranavpandey.android:dynamic-support:6.4.1")
     implementation("com.github.yalantis:ucrop:2.2.11")
     implementation("net.jthink:jaudiotagger:3.0.1")
     implementation("jp.wasabeef:glide-transformations:4.3.0")
-}
 
-// Leapy_tts added begin: Robolectric 4.12 needs this for real ParcelFileDescriptor stream cleanup on JDK 17.
-// This applies only to JVM tests, not the application or device runtime.
-tasks.withType<Test>().configureEach {
-    jvmArgs("--add-opens=java.base/java.io=ALL-UNNAMED")
+    testImplementation(libs.junit)
+    testImplementation(libs.androidx.test.core)
+    testImplementation(libs.robolectric)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
 }
-// Leapy_tts end
 
 // Match the platform-API precedence used by Launcher for javac, kotlinc and
 // kapt stub compilation. Snapshot each classpath before replacing it so the
@@ -193,4 +186,58 @@ tasks.withType<KotlinCompile>().configureEach {
         val dependencies = libraries.files.filterNot { it in platformFrameworkApis.files }
         libraries.setFrom(platformFrameworkApis, dependencies)
     }
+}
+
+// Export only after this release variant assembles successfully; never copy a stale APK on failure.
+androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
+    val apkDirectory = variant.artifacts.get(com.android.build.api.artifact.SingleArtifact.APK)
+    val assembleName = "assemble" + variant.name.replaceFirstChar { it.uppercaseChar() }
+    tasks.matching { it.name == assembleName }.configureEach {
+        doLast {
+            try {
+                val destination = rootProject.file(providers.gradleProperty("d960PatchDir").orElse("../D960_Patch").get()).resolve("alps/u0_sys/vendor/greendream/apps/DreamMusic")
+                if (!canExportToD960Patch(destination)) return@doLast
+                val apks = apkDirectory.get().asFile.listFiles().orEmpty().filter { it.extension == "apk" }
+                check(apks.size == 1) { "Expected one release APK, found ${apks.size}" }
+                val target = destination.resolve("DreamMusic.apk")
+                apks.single().copyTo(target, overwrite = true)
+                logger.lifecycle("Updated $target")
+            } catch (failure: Exception) {
+                reportD960PatchExportFailure(failure)
+            }
+        }
+    }
+}
+tasks.register("copyReleaseApkToD960Patch") {
+    group = "distribution"
+    description = "Build and export the signed release APK to D960_Patch"
+    dependsOn("assembleRelease")
+}
+
+// Normal release builds may run outside the firmware workspace; explicit exports stay strict.
+fun canExportToD960Patch(directory: File): Boolean {
+    if (directory.resolve("Android.bp").isFile) return true
+    val explicitExport = gradle.startParameter.taskNames.any {
+        val name = it.substringAfterLast(':')
+        name.startsWith("copy") && name.endsWith("ApkToD960Patch")
+    }
+    val message = "D960_Patch prebuilt module missing: $directory"
+    if (explicitExport) throw GradleException(message)
+    logger.lifecycle("Skipping optional APK export. $message")
+    return false
+}
+
+// A firmware export is optional during assembly; an explicitly requested export is strict.
+fun reportD960PatchExportFailure(failure: Exception) {
+    val explicitExport = gradle.startParameter.taskNames.any {
+        val name = it.substringAfterLast(':')
+        name.startsWith("copy") && name.endsWith("ApkToD960Patch")
+    }
+    if (explicitExport) throw failure
+    logger.warn("Release APK remains in build output; D960_Patch export failed: ${failure.message}")
+}
+
+// JVM test stream cleanup on JDK 17.
+tasks.withType<Test>().configureEach {
+    jvmArgs("--add-opens=java.base/java.io=ALL-UNNAMED")
 }

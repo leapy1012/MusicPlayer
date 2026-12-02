@@ -93,7 +93,7 @@
                             <TextView
                                 android:id="@+id/widget_opacity_seek_text"
                                 style="@style/EqualizerSliderValue"
-                                android:text="100%" />
+                                android:text="@string/sample_text_100_fae31" />
                         </LinearLayout>
 
                         <LinearLayout style="@style/EqualizerSliderRow">

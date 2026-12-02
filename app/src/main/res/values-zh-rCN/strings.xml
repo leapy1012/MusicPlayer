@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="plurals_album">
+        <item quantity="one">%d 张专辑</item>
+        <item quantity="other">%d 张专辑</item>
+    </plurals>
+    <plurals name="plurals_track">
+        <item quantity="one">%d 首曲目</item>
+        <item quantity="other">%d 首曲目</item>
+    </plurals>
     <string name="abc_searchview_description_clear">清除查询</string>
     <string name="accent_color">强调色</string>
-    <string name="accent_color_default">默认</string>
     <string name="accent_theme_color">主题强调色</string>
     <string name="add">添加</string>
     <string name="add_files">添加文件</string>
@@ -288,7 +295,6 @@
     <string name="name_exist">名称已存在</string>
     <string name="new_list">新建播放列表</string>
     <string name="next_sentence">换一句</string>
-    <string name="night_mode">夜间模式</string>
     <string name="no_hidden_folders">未找到隐藏文件</string>
     <string name="no_lrc_1">未找到歌词</string>
     <string name="no_music_enqueue">此播放列表中没有歌曲！</string>
@@ -473,9 +479,6 @@
     <string name="theme">主题</string>
     <string name="theme_color">主题色</string>
     <string name="themes_classify_all">全部</string>
-    <string name="time_format_12">12 小时制</string>
-    <string name="time_format_24">24 小时制</string>
-    <string name="time_format_auto">自动</string>
     <string name="time_forward_backward">快进快退时间</string>
     <string name="track_click_operation">播放时打开正在播放页</string>
     <string name="track_click_operation_tip">点击歌曲打开正在播放页面</string>
@@ -518,4 +521,12 @@
     <string name="playback_track_failed">无法播放：%1$s</string>
     <string name="playback_no_playable_music">没有可播放的音乐</string>
     <string name="playback_service_start_failed">无法启动音乐播放</string>
+    <string name="notification_previous_track">上一首</string>
+    <string name="notification_next_track">下一首</string>
+    <string name="see_all">查看全部</string>
+    <plurals name="plurals_folder_item"><item quantity="other">%d 项</item></plurals>
+    <string name="show_directory">显示文件夹</string>
+    <string name="sample_text_0_1s_2f457">-0.1秒</string>
+    <string name="sample_text_0_1s_2f33d">+0.1秒</string>
+    <string name="sample_text_0_musics_397e7">0 首</string>
 </resources>

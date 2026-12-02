@@ -1,18 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-
     <!-- Added by Leapy -->
     <color name="welcome_text_color">#2A2A2A</color>
     <color name="welcome_arc_color">#E2E2E2</color>
     <!-- End -->
-
     <color name="welcome_background_color">#ffebedf5</color>
     <color name="color_theme">#4995f3</color>
     <color name="main_text">@android:color/white</color>
@@ -21,17 +14,12 @@
     <color name="color_item_selected">#ffcf4d</color>
     <color name="gray_text">#4dffffff</color>
     <color name="list_divider_color">#0dffffff</color>
-    <color name="i_black_26">#26000000</color>
     <color name="item_artist_color">#b3ffffff</color>
     <color name="secondary_text_default_material_dark">#b3ffffff</color>
-    <color name="i_black_4D">#4d000000</color>
     <color name="item_title_color">#ffffff</color>
-    <color name="i_black_1A">#1a000000</color>
-    <color name="i_white_26">#26ffffff</color>
     <color name="i_white_m">#b3ffffff</color>
     <color name="i_white_0D">#0dffffff</color>
     <color name="equalizer_disable_color">#4d4d4d</color>
-    <color name="i_white_B3">#b3ffffff</color>
     <color name="extra_text">#b3ffffff</color>
     <color name="equalizer_background_color">#131619</color>
     <!-- Original APK EqualizerActivity plate (always, independent of app theme). -->
@@ -41,4 +29,17 @@
     <color name="rate_dialog_message_b">#646464</color>
     <color name="main_text_black">#db000000</color>
     <color name="extra_text_black">#8a000000</color>
+    <!--
+      Placeholders for CouiAccentOverlay. Exact ARGB is injected at runtime via
+      ResourcesLoader (API 30+) before ThemeOverlay.App.Accent is applied.
+      Defaults match COUI Blue so API 28–29 / loader failure stays lookalike.
+    -->
+    <color name="app_accent">#FF0066FF</color>
+    <color name="app_accent_container">#1A0066FF</color>
+    <color name="app_accent_container_halftone">#0D0066FF</color>
+    <color name="app_accent_disable">#660066FF</color>
+    <color name="app_accent_focus">#FF0066FF</color>
+    <color name="app_accent_focus_outline">#4D0066FF</color>
+    <!-- COUI text selection wash (~30% accent); not the opaque primary fill. -->
+    <color name="app_accent_text_highlight">#4C0066FF</color>
 </resources>

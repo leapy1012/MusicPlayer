@@ -68,7 +68,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="0"
+                        android:text="@string/sample_text_0_b6589"
                         android:singleLine="true"
                         android:layout_marginEnd="4dp"
                         android:layout_alignParentEnd="true"/>
@@ -111,7 +111,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="0"
+                        android:text="@string/sample_text_0_b6589"
                         android:singleLine="true"
                         android:layout_marginEnd="4dp"
                         android:layout_alignParentEnd="true"/>

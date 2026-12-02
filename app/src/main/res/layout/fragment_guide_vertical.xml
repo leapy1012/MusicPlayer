@@ -79,7 +79,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="0dp"
                         android:layout_marginTop="4dp"
-                        android:text="0 musics"
+                        android:text="@string/sample_text_0_musics_397e7"
                         android:singleLine="true"
                         android:layout_weight="1"/>
                 </LinearLayout>
@@ -132,7 +132,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="0dp"
                         android:layout_marginTop="4dp"
-                        android:text="0 musics"
+                        android:text="@string/sample_text_0_musics_397e7"
                         android:singleLine="true"
                         android:layout_weight="1"/>
                 </LinearLayout>

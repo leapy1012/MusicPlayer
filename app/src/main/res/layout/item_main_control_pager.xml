@@ -30,7 +30,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true"
-            android:text="111111"
+            android:text="@string/sample_text_111111_3d4f2"
             android:textAlignment="viewStart"
             android:textColor="@color/main_text"
             android:textSize="@dimen/main_item_name_size" />
@@ -45,7 +45,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:singleLine="true"
-            android:text="111111"
+            android:text="@string/sample_text_111111_3d4f2"
             android:textAlignment="viewStart"
             android:textColor="@color/extra_text"
             android:textSize="@dimen/main_item_count_size" />

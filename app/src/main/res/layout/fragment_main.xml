@@ -104,7 +104,7 @@
                     android:paddingEnd="6dp"
                     android:singleLine="true"
                     android:tag="itemTextColor"
-                    android:text="(0)"
+                    android:text="@string/sample_text_0_f2832"
                     android:textColor="@android:color/white"
                     android:textSize="16sp" />
 

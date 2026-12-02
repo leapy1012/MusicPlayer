@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <dimen name="common_title_height">56dp</dimen>
     <dimen name="more_item_height">52dp</dimen>
     <dimen name="menu_margin">16dp</dimen>
     <dimen name="sliding_menu_bottom">0dp</dimen>
-    <dimen name="main_item_margin">8dp</dimen>
     <dimen name="main_item_image_size">38dp</dimen>
     <dimen name="main_item_name_size">13sp</dimen>
     <dimen name="main_item_count_size">13sp</dimen>
@@ -18,12 +17,7 @@
     <dimen name="scan_result_margin">1dp</dimen>
     <dimen name="equalizer_band_card_height">280dp</dimen>
     <dimen name="equalizer_bass_height">100dp</dimen>
-    <dimen name="equalizer_box_margin_top">16dp</dimen>
-    <dimen name="equalizer_effect_width">80dp</dimen>
     <dimen name="equalizer_graduation_size">6dp</dimen>
-    <dimen name="equalizer_group_bottom">8dp</dimen>
-    <dimen name="equalizer_group_menu_item_padding">32dp</dimen>
-    <dimen name="equalizer_group_top">2dp</dimen>
     <dimen name="equalizer_plug_padding">6dp</dimen>
     <dimen name="equalizer_reverb_margin">16dp</dimen>
     <dimen name="equalizer_rotate_margin_bottom">12dp</dimen>
@@ -32,8 +26,6 @@
     <dimen name="equalizer_seek_bar_width">24dp</dimen>
     <dimen name="equalizer_seek_bar_width_2">28dp</dimen>
     <dimen name="equalizer_seek_progress_height">8dp</dimen>
-    <dimen name="equalizer_title_margin_bottom">8dp</dimen>
-    <dimen name="equalizer_toggle_height">18dp</dimen>
     <dimen name="equalizer_toggle_width">36dp</dimen>
     <dimen name="widget_1_min_height">44dp</dimen>
     <dimen name="widget_2_min_height">110dp</dimen>
@@ -381,14 +373,10 @@
     <dimen name="item_image_corner_radius">4dp</dimen>
     <dimen name="lock_margin_10dp">6dp</dimen>
     <dimen name="lock_margin_16dp">8dp</dimen>
-    <dimen name="lock_margin_32dp">20dp</dimen>
-    <dimen name="lock_margin_6dp">4dp</dimen>
     <dimen name="lock_screen_item_height">48dp</dimen>
     <dimen name="notification_icon_size">32dp</dimen>
     <dimen name="notification_icon_padding_2">4.5dp</dimen>
     <dimen name="drive_large_icon_size">72dp</dimen>
-
-
     <dimen name="player_sheet_height">236dp</dimen>
     <dimen name="notification_icon_padding">4dp</dimen>
     <dimen name="h_dp_8">4.6dp</dimen>
@@ -396,9 +384,7 @@
     <dimen name="h_dp_24">13.8dp</dimen>
     <dimen name="sw_dp_32">28.44dp</dimen>
     <dimen name="h_dp_32">18.4dp</dimen>
-
     <!-- COUI DefaultBottomSheetDialog panel — square corners (stock is 16dp). -->
     <dimen name="coui_bottom_sheet_bg_top_corner_radius">0dp</dimen>
     <dimen name="coui_bottom_sheet_bg_bottom_corner_radius">0dp</dimen>
-
 </resources>

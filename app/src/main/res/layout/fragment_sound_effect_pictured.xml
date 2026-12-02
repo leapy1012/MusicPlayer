@@ -56,7 +56,7 @@
                 android:gravity="center"
                 android:minWidth="@dimen/equalizer_toggle_width"
                 android:singleLine="true"
-                android:text="100%"
+                android:text="@string/sample_text_100_fae31"
                 android:textAlignment="center"
                 android:textColor="@android:color/white"
                 android:textSize="14sp" />
@@ -115,7 +115,7 @@
                 android:gravity="center"
                 android:minWidth="@dimen/equalizer_toggle_width"
                 android:singleLine="true"
-                android:text="0%"
+                android:text="@string/sample_text_0_433bd"
                 android:textAlignment="center"
                 android:textColor="@android:color/white"
                 android:textSize="14sp" />

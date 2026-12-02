@@ -48,7 +48,7 @@
             android:gravity="end"
             android:minWidth="64sp"
             android:singleLine="true"
-            android:text="0dB"
+            android:text="@string/sample_text_0db_128da"
             android:textAppearance="?attr/couiTextAppearanceBody"
             android:textColor="?attr/couiColorSecondNeutral" />
     </LinearLayout>
@@ -94,7 +94,7 @@
             android:gravity="end"
             android:minWidth="64sp"
             android:singleLine="true"
-            android:text="0dB"
+            android:text="@string/sample_text_0db_128da"
             android:textAppearance="?attr/couiTextAppearanceBody"
             android:textColor="?attr/couiColorSecondNeutral" />
     </LinearLayout>

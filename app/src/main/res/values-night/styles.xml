@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-
     <!-- Night = COUI Main Dark (same thin overlay pattern as light AppTheme). -->
     <style name="AppTheme" parent="@style/Theme.COUI.Main.Dark">
         <item name="android:windowNoTitle">true</item>
@@ -29,5 +28,4 @@
         <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
         <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
     </style>
-
 </resources>

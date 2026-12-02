@@ -148,7 +148,7 @@
                 <TextView
                     android:id="@+id/equalizer_bass_progress_des"
                     style="@style/EqualizerSliderValue"
-                    android:text="0%" />
+                    android:text="@string/sample_text_0_433bd" />
             </LinearLayout>
 
             <View style="@style/EqualizerRowDivider" />
@@ -176,7 +176,7 @@
                 <TextView
                     android:id="@+id/equalizer_virtual_progress_des"
                     style="@style/EqualizerSliderValue"
-                    android:text="0%" />
+                    android:text="@string/sample_text_0_433bd" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

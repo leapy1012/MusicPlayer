@@ -34,7 +34,7 @@
             android:padding="8dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="-0.1S"
+            android:text="@string/sample_text_0_1s_2f457"
             android:drawablePadding="8dp"
             app:drawableTopCompat="@drawable/vector_lyric_time_back"/>
         <Space
@@ -62,7 +62,7 @@
             android:padding="8dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="+0.1S"
+            android:text="@string/sample_text_0_1s_2f33d"
             android:drawablePadding="8dp"
             app:drawableTopCompat="@drawable/vector_lyric_time_forward"/>
         <Space

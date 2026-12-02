@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <dimen name="music_play_margin_vertical_0">6dp</dimen>
     <dimen name="music_play_margin_vertical_1">8dp</dimen>
     <dimen name="music_play_margin_vertical_2">12dp</dimen>

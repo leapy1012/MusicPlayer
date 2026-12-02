@@ -43,3 +43,18 @@ keystore.properties
 # Leapy_tts added begin: JVM-test Android SDK artifacts are local build cache.
 /.m2/
 # Leapy_tts end
+
+# Local build caches and diagnostics are not project sources.
+.android/
+.kotlin/
+**/build/
+*.log
+/outputs/
+/output/
+/*.png
+**/__pycache__/
+*.pyc
+
+# Keep workstation SDK setup and the existing platform signing key in project archives.
+!/local.properties
+!/platform.keystore

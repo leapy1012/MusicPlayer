@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:singleLine="true"
-        android:text="0"
+        android:text="@string/sample_text_0_b6589"
         android:textAppearance="?attr/couiTextAppearanceDescription"
         android:textColor="@color/equalizer_secondary_text" />
 
@@ -36,7 +36,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:singleLine="true"
-        android:text="31"
+        android:text="@string/sample_text_31_63266"
         android:textAppearance="?attr/couiTextAppearanceDescription"
         android:textColor="@color/equalizer_primary_text" />
 </gd.app.musicplayer.core.designsystem.view.EqualizerItemLayout>

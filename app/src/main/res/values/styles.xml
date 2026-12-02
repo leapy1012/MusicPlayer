@@ -1,19 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-
+    <!--
+      Points COUI hue tokens at app_accent* placeholders (ResourcesLoader sets
+      exact ARGB). couiColorContainerTheme must be solid accent — ButtonNew
+      uses it as fill with white label text. Halftone = soft fill (HalfColor).
+    -->
+    <style name="ThemeOverlay.App.Accent" parent="">
+        <item name="colorAccent">@color/app_accent</item>
+        <item name="android:colorAccent">@color/app_accent</item>
+        <item name="colorPrimary">@color/app_accent</item>
+        <item name="colorControlActivated">@color/app_accent</item>
+        <item name="couiColorPrimary">@color/app_accent</item>
+        <item name="couiColorPrimaryText">@color/app_accent</item>
+        <item name="couiColorPrimaryTextOnPopup">@color/app_accent</item>
+        <item name="couiColorLabelTheme">@color/app_accent</item>
+        <item name="couiColorSecondary">@color/app_accent</item>
+        <item name="couiColorContainerTheme">@color/app_accent</item>
+        <item name="couiColorContainerThemeHalftone">@color/app_accent_container</item>
+        <item name="couiColorDisable">@color/app_accent_disable</item>
+        <item name="couiColorFocus">@color/app_accent_focus</item>
+        <item name="couiColorFocusOutline">@color/app_accent_focus_outline</item>
+        <!-- Theme.COUI uses ?couiColorSecondary for highlight; keep a soft wash instead. -->
+        <item name="android:textColorHighlight">@color/app_accent_text_highlight</item>
+    </style>
+    <!--
+      Applied after Theme.COUI.Main.Dark when pictured/dark. Keeps edge-to-edge + no
+      ActionBar (full Dark theme overlay otherwise restores a white title bar).
+    -->
+    <style name="ThemeOverlay.App.EdgeToEdgeNoActionBar" parent="">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+    </style>
     <!-- App-wide widget defaults -->
     <style name="AppTextView" parent="@style/Widget.AppCompat.TextView">
         <item name="android:textAlignment">viewStart</item>
     </style>
-
     <style name="AppEditText" parent="@style/Widget.AppCompat.EditText">
         <item name="android:textDirection">locale</item>
     </style>
-
     <style name="CommonFontMedium">
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
-
     <!-- Activity/window animations -->
     <style name="AppAnimationStyle">
         <item name="android:windowEnterAnimation">@null</item>
@@ -23,22 +57,18 @@
         <item name="android:activityCloseEnterAnimation">@anim/music_activity_in</item>
         <item name="android:activityCloseExitAnimation">@anim/music_activity_out</item>
     </style>
-
     <style name="BottomDialogAnim">
         <item name="android:windowEnterAnimation">@anim/b_menu_bottom_in</item>
         <item name="android:windowExitAnimation">@anim/b_menu_bottom_out</item>
     </style>
-
     <style name="DialogAnim">
         <item name="android:windowEnterAnimation">@anim/b_menu_scale_in</item>
         <item name="android:windowExitAnimation">@anim/b_menu_scale_out</item>
     </style>
-
     <style name="PopupAnim" parent="@android:style/Animation">
         <item name="android:windowEnterAnimation">@anim/b_popupwindow_in</item>
         <item name="android:windowExitAnimation">@anim/b_popupwindow_out</item>
     </style>
-
     <!-- Toolbar / tabs -->
     <style name="AppToolbar" parent="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
         <item name="android:background">@android:color/transparent</item>
@@ -50,7 +80,6 @@
         <item name="popupTheme">@style/AppToolbarPopup</item>
         <item name="titleTextAppearance">@style/AppToolbarTitle</item>
     </style>
-
     <!-- Secondary-page chrome: COUI toolbar (DreamLauncher HomeSettings pattern). -->
     <style name="Secondary.Toolbar" parent="@style/Widget.COUI.Toolbar">
         <item name="android:background">@android:color/transparent</item>
@@ -59,10 +88,8 @@
         <item name="supportPopupTheme">@style/Widget.COUI.PopupMenu</item>
         <item name="titleCenter">false</item>
     </style>
-
     <!-- Alias kept for Settings call sites / docs. -->
-    <style name="Settings.Toolbar" parent="@style/Secondary.Toolbar" />
-
+    <style name="Settings.Toolbar" parent="@style/Secondary.Toolbar"/>
     <!--
       Align with preference title text (coui_preference paddingStart = 32dp).
       Parent Widget.COUI.List.Category uses 16dp side margins (card edge) — override so
@@ -80,22 +107,16 @@
         <item name="android:paddingStart">0dp</item>
         <item name="android:paddingEnd">0dp</item>
     </style>
-
-    <style name="AppToolbarPopup" parent="@style/ThemeOverlay.AppCompat.Light" />
-
+    <style name="AppToolbarPopup" parent="@style/ThemeOverlay.AppCompat.Light"/>
     <style name="AppToolbarTitle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textSize">20sp</item>
         <item name="android:textColor">@android:color/white</item>
     </style>
-
-    <style name="AppToolbarTitle.MusicSelect" />
-
-    <style name="AppToolbarTitleExpend" parent="@style/AppToolbarTitle" />
-
+    <style name="AppToolbarTitle.MusicSelect"/>
+    <style name="AppToolbarTitleExpend" parent="@style/AppToolbarTitle"/>
     <style name="AppToolbarTitleExpend.Queue" parent="@style/AppToolbarTitleExpend">
         <item name="android:textSize">32sp</item>
     </style>
-
     <!-- Album/folder hero title: softer than COUI's 32dp bold Expanded style. -->
     <style name="AlbumExpandedTitle" parent="@style/textAppearanceSecondTitle">
         <item name="android:textSize">24sp</item>
@@ -103,26 +124,21 @@
         <item name="android:maxLines">2</item>
         <item name="android:lineSpacingMultiplier">1.15</item>
     </style>
-
     <style name="AppToolbarSubTitle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Title">
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">#80ffffff</item>
     </style>
-
     <style name="AppTabLayoutText" parent="@style/TextAppearance.Design.Tab">
         <item name="android:textSize">14sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="textAllCaps">true</item>
     </style>
-
     <style name="AppTabLayoutText.Theme" parent="@style/AppTabLayoutText">
         <item name="android:textSize">16sp</item>
     </style>
-
     <style name="AppTabLayoutText.Equalizer" parent="@style/AppTabLayoutText">
         <item name="android:textSize">18sp</item>
     </style>
-
     <!-- Dialogs -->
     <style name="AppDialogTheme" parent="@style/Theme.AppCompat.Dialog">
         <item name="android:windowNoTitle">true</item>
@@ -131,19 +147,15 @@
         <item name="colorAccent">@color/color_theme</item>
         <item name="editTextStyle">@style/AppEditText</item>
     </style>
-
     <style name="CommonDialog" parent="@style/Theme.AppCompat.Light.Dialog">
         <item name="android:windowNoTitle">true</item>
         <item name="windowActionBar">false</item>
     </style>
-
     <style name="CommonDialog.TranslucentStyle" parent="@style/CommonDialog">
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsFloating">false</item>
     </style>
-
-    <style name="DialogTranslucentNavigationTheme" parent="@style/CommonDialog.TranslucentStyle" />
-
+    <style name="DialogTranslucentNavigationTheme" parent="@style/CommonDialog.TranslucentStyle"/>
     <style name="DialogTitle" parent="@android:style/Widget.Holo.Light.TextView">
         <item name="android:textSize">20sp</item>
         <item name="android:textColor">#de000000</item>
@@ -157,13 +169,11 @@
         <item name="android:fontFamily">sans-serif-medium</item>
         <item name="android:textAlignment">viewStart</item>
     </style>
-
     <style name="DialogButton">
         <item name="android:gravity">center</item>
         <item name="android:singleLine">true</item>
         <item name="android:textAllCaps">true</item>
     </style>
-
     <style name="DialogButton.Action" parent="@style/DialogButton">
         <item name="android:textSize">15sp</item>
         <item name="android:textColor">@android:color/white</item>
@@ -176,15 +186,12 @@
         <item name="android:layout_marginStart">8dp</item>
         <item name="android:layout_marginEnd">8dp</item>
     </style>
-
     <style name="DialogButton.Cancel" parent="@style/DialogButton.Action">
         <item name="android:tag">dialogCancel</item>
     </style>
-
     <style name="DialogButton.Confirm" parent="@style/DialogButton.Action">
         <item name="android:tag">buttonConfirm</item>
     </style>
-
     <style name="DialogButton.Old" parent="@style/DialogButton">
         <item name="android:textSize">14sp</item>
         <item name="android:textStyle">bold</item>
@@ -198,7 +205,6 @@
         <item name="android:paddingEnd">8dp</item>
         <item name="android:layout_marginEnd">8dp</item>
     </style>
-
     <style name="DialogButtonLayout">
         <item name="android:orientation">horizontal</item>
         <item name="android:layout_width">match_parent</item>
@@ -208,7 +214,6 @@
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
     </style>
-
     <style name="BottomConfirmButton">
         <item name="android:textSize">17sp</item>
         <item name="android:textStyle">bold</item>
@@ -227,7 +232,6 @@
         <item name="android:layout_marginEnd">@dimen/scan_result_padding</item>
         <item name="android:tag">buttonConfirm</item>
     </style>
-
     <style name="MusicDetailTextStyle">
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">#666666</item>
@@ -237,7 +241,6 @@
         <item name="android:lineSpacingMultiplier">1.1</item>
         <item name="android:textAlignment">5</item>
     </style>
-
     <style name="MusicDetailContentTextStyle">
         <item name="android:textSize">15sp</item>
         <item name="android:textColor">#303030</item>
@@ -247,7 +250,6 @@
         <item name="android:textAlignment">5</item>
         <item name="android:layout_marginStart">16dp</item>
     </style>
-
     <style name="PlaylistLimitRow">
         <item name="android:gravity">center_vertical</item>
         <item name="android:orientation">horizontal</item>
@@ -256,7 +258,6 @@
         <item name="android:paddingStart">20dp</item>
         <item name="android:paddingEnd">16dp</item>
     </style>
-
     <style name="PlaylistLimitCheck">
         <item name="android:layout_width">24dp</item>
         <item name="android:layout_height">24dp</item>
@@ -264,7 +265,6 @@
         <item name="android:tag">dialogSelectBox</item>
         <item name="srcCompat">@drawable/vector_single_check_selector</item>
     </style>
-
     <style name="PlaylistLimitText">
         <item name="android:textSize">16sp</item>
         <item name="android:tag">dialogTitle</item>
@@ -275,7 +275,6 @@
         <item name="android:textAlignment">viewStart</item>
         <item name="android:layout_marginStart">8dp</item>
     </style>
-
     <!-- Equalizer -->
     <style name="Equalizer.SelectItem" parent="@android:style/Widget.TextView">
         <item name="android:textSize">12sp</item>
@@ -287,103 +286,86 @@
         <item name="android:maxLines">2</item>
         <item name="android:textAlignment">center</item>
     </style>
-
     <!-- App widget shared styles -->
     <style name="WidgetAlbumDishImage" parent="">
         <item name="android:src">@drawable/widget_dish</item>
         <item name="android:scaleType">centerCrop</item>
     </style>
-
     <style name="WidgetAlbumImage" parent="">
         <item name="android:id">@id/widget_album_image</item>
         <item name="android:src">@drawable/widget_preview_album</item>
         <item name="android:scaleType">centerCrop</item>
     </style>
-
     <style name="WidgetArtist" parent="">
         <item name="android:textColor">@color/i_white_m</item>
         <item name="android:id">@id/widget_artist</item>
         <item name="android:text">@string/artist</item>
         <item name="android:singleLine">true</item>
     </style>
-
     <style name="WidgetBackgroundImage" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_background_image</item>
         <item name="android:background">@drawable/widget_click_bg_content</item>
         <item name="android:src">@drawable/widget_color_bg_006</item>
         <item name="android:scaleType">centerCrop</item>
     </style>
-
     <style name="WidgetBannerOverlay" parent="">
         <item name="android:id">@id/widget_banner_overlay</item>
     </style>
-
     <style name="WidgetClickable" parent="">
         <item name="android:focusable">true</item>
         <item name="android:clickable">true</item>
     </style>
-
     <style name="WidgetContent" parent="">
         <item name="android:id">@id/widget_content</item>
     </style>
-
     <style name="WidgetControlLayout" parent="@style/WidgetClickable">
         <item name="android:layoutDirection">ltr</item>
     </style>
-
     <style name="WidgetFavorite" parent="">
         <item name="android:id">@id/widget_favorite_selected</item>
         <item name="android:src">@drawable/widget_ic_favorite</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
     <style name="WidgetFavoriteFlipper" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_flipper_favorite</item>
         <item name="android:background">@drawable/widget_click_bg_btn</item>
         <item name="android:inAnimation">@null</item>
         <item name="android:outAnimation">@null</item>
     </style>
-
     <style name="WidgetMode" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_mode</item>
         <item name="android:background">@drawable/widget_click_bg_btn</item>
         <item name="android:src">@drawable/widget_ic_mode_loop</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
     <style name="WidgetNext" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_next</item>
         <item name="android:background">@drawable/widget_click_bg_btn</item>
         <item name="android:src">@drawable/widget_ic_next</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
     <style name="WidgetPause" parent="">
         <item name="android:id">@id/widget_pause</item>
         <item name="android:src">@drawable/widget_ic_pause</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
     <style name="WidgetPlay" parent="">
         <item name="android:id">@id/widget_play</item>
         <item name="android:src">@drawable/widget_ic_play</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
     <style name="WidgetPlayPauseFlipper" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_flipper_play_pause</item>
         <item name="android:background">@drawable/widget_click_bg_btn</item>
         <item name="android:inAnimation">@null</item>
         <item name="android:outAnimation">@null</item>
     </style>
-
     <style name="WidgetPrevious" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_previous</item>
         <item name="android:background">@drawable/widget_click_bg_btn</item>
         <item name="android:src">@drawable/widget_ic_previous</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
     <style name="WidgetProgress" parent="">
         <item name="android:id">@id/widget_progress</item>
         <item name="android:max">100</item>
@@ -391,18 +373,15 @@
         <item name="android:progressDrawable">@drawable/widget_progress_drawable</item>
         <item name="android:minHeight">2dp</item>
     </style>
-
     <style name="WidgetProgress.Black" parent="@style/WidgetProgress">
         <item name="android:id">@id/widget_progress_black</item>
         <item name="android:progressDrawable">@drawable/widget_progress_drawable_black</item>
     </style>
-
     <style name="WidgetProgressFlipper" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_progress_flipper</item>
         <item name="android:inAnimation">@null</item>
         <item name="android:outAnimation">@null</item>
     </style>
-
     <style name="WidgetQueue" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_queue</item>
         <item name="android:focusable">true</item>
@@ -410,21 +389,18 @@
         <item name="android:divider">@android:color/transparent</item>
         <item name="android:dividerHeight">0dp</item>
     </style>
-
     <style name="WidgetQueueEmpty" parent="">
         <item name="android:id">@id/widget_queue_empty</item>
         <item name="android:focusable">true</item>
         <item name="android:clickable">true</item>
         <item name="android:scaleType">centerInside</item>
     </style>
-
     <style name="WidgetQueueInfo" parent="">
         <item name="android:textColor">@color/i_white_m</item>
         <item name="android:id">@id/widget_queue_info</item>
         <item name="android:text">@string/widget_queue_info</item>
         <item name="android:singleLine">true</item>
     </style>
-
     <style name="WidgetQueueItem" parent="@style/WidgetClickable">
         <item name="android:gravity">center_vertical</item>
         <item name="android:orientation">horizontal</item>
@@ -435,7 +411,6 @@
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
     </style>
-
     <style name="WidgetQueueItemArtist" parent="">
         <item name="android:textSize">@dimen/widget_queue_item_artist_text_size</item>
         <item name="android:textColor">@android:color/white</item>
@@ -446,14 +421,12 @@
         <item name="android:singleLine">true</item>
         <item name="android:textAlignment">5</item>
     </style>
-
     <style name="WidgetQueueItemDivider" parent="">
         <item name="android:id">@id/widget_queue_item_divider</item>
         <item name="android:background">@color/i_white_0D</item>
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1px</item>
     </style>
-
     <style name="WidgetQueueItemPosition" parent="">
         <item name="android:textSize">@dimen/widget_queue_item_title_position_size</item>
         <item name="android:textColor">@android:color/white</item>
@@ -463,7 +436,6 @@
         <item name="android:singleLine">true</item>
         <item name="android:layout_marginEnd">16dp</item>
     </style>
-
     <style name="WidgetQueueItemTitle" parent="">
         <item name="android:textSize">@dimen/widget_queue_item_title_text_size</item>
         <item name="android:textColor">@android:color/white</item>
@@ -473,12 +445,10 @@
         <item name="android:singleLine">true</item>
         <item name="android:textAlignment">5</item>
     </style>
-
     <style name="WidgetRoot" parent="">
         <item name="android:id">@android:id/background</item>
         <item name="android:background">@drawable/widget_root_background</item>
     </style>
-
     <style name="WidgetSetting" parent="@style/WidgetClickable">
         <item name="android:id">@id/widget_setting</item>
         <item name="android:background">@drawable/widget_click_bg_setting</item>
@@ -486,43 +456,35 @@
         <item name="android:scaleType">fitCenter</item>
         <item name="android:alpha">0.6</item>
     </style>
-
     <style name="WidgetTitle" parent="">
         <item name="android:textColor">@android:color/white</item>
         <item name="android:id">@id/widget_title</item>
         <item name="android:text">@string/music</item>
         <item name="android:singleLine">true</item>
     </style>
-
     <style name="WidgetUnfavorite" parent="">
         <item name="android:id">@id/widget_favorite_unselected</item>
         <item name="android:src">@drawable/widget_ic_unfavorite</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
     <style name="WidgetVisualizer" parent="">
         <item name="android:id">@id/widget_visualizer</item>
         <item name="android:src">@drawable/widget_ic_visualizer</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
-
     <!-- Bottom sheet -->
     <style name="ThemeOverlay_MyApp_BottomSheetDialog" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.MyApp.BottomSheet.Modal</item>
     </style>
-
     <style name="Widget.MyApp.BottomSheet.Modal" parent="Widget.MaterialComponents.BottomSheet.Modal">
         <item name="android:background">@android:color/transparent</item>
         <item name="backgroundTint">@android:color/transparent</item>
         <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.App.BottomSheet.Square</item>
     </style>
-
     <style name="ShapeAppearanceOverlay.App.BottomSheet.Square" parent="">
         <item name="cornerSize">0dp</item>
         <item name="cornerFamily">rounded</item>
     </style>
-
     <!-- COUI panel bottom sheets — square plate (no 16dp top radius). -->
     <style name="App.COUI.BottomSheetDialog" parent="@style/DefaultBottomSheetDialog">
         <item name="panelBackground">@drawable/bg_bottom_sheet_panel_square</item>
@@ -530,35 +492,26 @@
         <!-- Draw plate behind 3-button nav via COUI's nav custom view; Close stays above icons. -->
         <item name="couiPanelEdgeToEdge">true</item>
     </style>
-
     <!-- Notification text appearances -->
-    <style name="TextAppearance.Compat.Notification.Title" parent="@android:style/TextAppearance.Material.Notification.Title" />
-
+    <style name="TextAppearance.Compat.Notification.Title" parent="@android:style/TextAppearance.Material.Notification.Title"/>
     <style name="TextAppearance.Compat.Notification.Title.Media" parent="@style/TextAppearance.Compat.Notification.Title">
         <item name="android:textColor">@color/primary_text_default_material_dark</item>
     </style>
-
-    <style name="TextAppearance.Compat.Notification.Info" parent="@android:style/TextAppearance.Material.Notification.Info" />
-
+    <style name="TextAppearance.Compat.Notification.Info" parent="@android:style/TextAppearance.Material.Notification.Info"/>
     <style name="TextAppearance.Compat.Notification.Info.Media" parent="@style/TextAppearance.Compat.Notification.Info">
         <item name="android:textColor">@color/secondary_text_default_material_dark</item>
     </style>
-
-    <style name="TextAppearance.Compat.Notification.Line2.Media" parent="@style/TextAppearance.Compat.Notification.Info.Media" />
-
-    <style name="TextAppearance.Compat.Notification.Time" parent="@android:style/TextAppearance.Material.Notification.Time" />
-
+    <style name="TextAppearance.Compat.Notification.Line2.Media" parent="@style/TextAppearance.Compat.Notification.Info.Media"/>
+    <style name="TextAppearance.Compat.Notification.Time" parent="@android:style/TextAppearance.Material.Notification.Time"/>
     <style name="TextAppearance.Compat.Notification.Time.Media" parent="@style/TextAppearance.Compat.Notification.Time">
         <item name="android:textColor">@color/secondary_text_default_material_dark</item>
     </style>
-
     <style name="NotificationImage">
         <item name="android:padding">3dp</item>
         <item name="android:layout_width">30dp</item>
         <item name="android:layout_height">30dp</item>
         <item name="android:scaleType">fitCenter</item>
     </style>
-
     <!-- Theme variants kept here for compatibility with existing references. -->
     <style name="AppTheme.Transparent" parent="@style/AppTheme">
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -566,13 +519,11 @@
         <item name="android:colorBackgroundCacheHint">@null</item>
         <item name="android:backgroundDimEnabled">false</item>
     </style>
-
     <style name="AppTheme.Empty" parent="@style/AppTheme.Transparent">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowDisablePreview">true</item>
         <item name="android:windowAnimationStyle">@null</item>
     </style>
-
     <style name="AppTheme.Lock" parent="@style/AppTheme.Transparent">
         <item name="android:windowFullscreen">true</item>
         <item name="android:windowNoTitle">true</item>
@@ -581,14 +532,12 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
     </style>
-
     <style name="AppTheme.Transparent.Dialog" parent="@style/AppTheme.Transparent">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsFloating">false</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowAnimationStyle">@null</item>
     </style>
-
     <style name="AppTheme.AudioPreview" parent="@style/AppTheme.Transparent">
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowIsFloating">false</item>
@@ -596,7 +545,6 @@
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowAnimationStyle">@null</item>
     </style>
-
     <style name="AppTheme.WidgetConfig" parent="@style/AppTheme">
         <item name="android:windowBackground">@color/welcome_background_color</item>
         <item name="android:windowIsTranslucent">@bool/widget_window_translucent</item>
@@ -617,7 +565,6 @@
             @android:color/transparent
         </item>
     </style>
-
     <!-- Sleep timer: COUI card list rows. -->
     <style name="SleepRow">
         <item name="android:layout_width">match_parent</item>
@@ -630,7 +577,6 @@
         <item name="android:paddingTop">8dp</item>
         <item name="android:paddingBottom">8dp</item>
     </style>
-
     <style name="SleepRowTitle">
         <item name="android:layout_height">wrap_content</item>
         <item name="android:singleLine">true</item>
@@ -639,7 +585,6 @@
         <item name="android:textColor">?attr/couiColorPrimaryNeutral</item>
         <item name="android:textSize">16sp</item>
     </style>
-
     <style name="SleepRowRadio" parent="@style/Widget.COUI.CompoundButton.RadioButton">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -650,7 +595,6 @@
         <item name="android:minWidth">0dp</item>
         <item name="android:minHeight">0dp</item>
     </style>
-
     <style name="SleepRowDivider">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1px</item>
@@ -659,16 +603,13 @@
         <item name="android:background">?attr/couiColorDivider</item>
         <item name="android:tag">item_divider</item>
     </style>
-
     <style name="EqualizerCard">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:background">@drawable/setting_catory_bg</item>
         <item name="android:orientation">vertical</item>
     </style>
-
-    <style name="EqualizerRow" parent="@style/SleepRow" />
-
+    <style name="EqualizerRow" parent="@style/SleepRow"/>
     <style name="EqualizerRowSwitch">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -676,7 +617,6 @@
         <item name="android:clickable">false</item>
         <item name="android:focusable">false</item>
     </style>
-
     <style name="EqualizerRowDivider">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">1px</item>
@@ -684,7 +624,6 @@
         <item name="android:layout_marginEnd">16dp</item>
         <item name="android:background">?attr/couiColorDivider</item>
     </style>
-
     <style name="EqualizerRowTitle">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -694,7 +633,6 @@
         <item name="android:textColor">@color/equalizer_primary_text</item>
         <item name="android:textSize">16sp</item>
     </style>
-
     <style name="EqualizerSliderRow">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -705,7 +643,6 @@
         <item name="android:paddingEnd">16dp</item>
         <item name="android:paddingBottom">12dp</item>
     </style>
-
     <style name="AudioEditorIconButton">
         <item name="android:layout_width">40dp</item>
         <item name="android:layout_height">40dp</item>
@@ -714,7 +651,6 @@
         <item name="android:scaleType">fitCenter</item>
         <item name="android:tag">itemTextColor</item>
     </style>
-
     <style name="AudioEditorTimeField">
         <item name="android:layout_width">72dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -726,14 +662,12 @@
         <item name="android:textColor">?attr/couiColorPrimaryNeutral</item>
         <item name="android:textSize">14sp</item>
     </style>
-
     <style name="AudioEditorMarkButton" parent="@style/Widget.COUI.Button.Small.ButtonNew.HalfColor">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:minWidth">96dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
-
     <style name="ThemeEditSliderLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -743,7 +677,6 @@
         <item name="android:textColor">@android:color/white</item>
         <item name="android:textSize">16sp</item>
     </style>
-
     <style name="EqualizerSlider">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -754,7 +687,6 @@
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
     </style>
-
     <style name="EqualizerSliderValue">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -764,7 +696,6 @@
         <item name="android:textAppearance">?attr/couiTextAppearanceBody</item>
         <item name="android:textColor">@color/equalizer_secondary_text</item>
     </style>
-
     <style name="EqualizerSliderLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -774,7 +705,6 @@
         <item name="android:textAppearance">?attr/couiTextAppearanceBody</item>
         <item name="android:textColor">@color/equalizer_primary_text</item>
     </style>
-
     <style name="StatusBarLyricSliderLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -787,7 +717,6 @@
         <item name="android:textColor">?attr/couiColorPrimaryNeutral</item>
         <item name="android:textSize">16sp</item>
     </style>
-
     <style name="StatusBarLyricSlider">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -796,7 +725,6 @@
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
     </style>
-
     <style name="DriveModeTimeText">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -807,7 +735,6 @@
         <item name="android:textSize">12sp</item>
         <item name="android:fontFeatureSettings">tnum</item>
     </style>
-
     <style name="DriveModeBadgeIcon">
         <item name="android:layout_width">20dp</item>
         <item name="android:layout_height">20dp</item>
@@ -816,7 +743,6 @@
         <item name="android:tag">itemTextExtraColor</item>
         <item name="tint">?attr/couiColorSecondNeutral</item>
     </style>
-
     <style name="DriveModeBadgeText">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -826,7 +752,6 @@
         <item name="android:textColor">?attr/couiColorSecondNeutral</item>
         <item name="android:textSize">14sp</item>
     </style>
-
     <style name="WidgetConfigSectionTitle">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -839,7 +764,6 @@
         <item name="android:textColor">?attr/couiColorSecondNeutral</item>
         <item name="android:textSize">14sp</item>
     </style>
-
     <style name="TagEditField" parent="@style/Widget.COUI.EditText.HintAnim.Line">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -851,12 +775,10 @@
         <item name="android:singleLine">true</item>
         <item name="android:tag">couiEditText</item>
     </style>
-
     <style name="EqualizerReverbChip" parent="@style/Widget.COUI.Chip.Selection">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
     </style>
-
     <style name="EditBottomMenuItem">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">match_parent</item>
@@ -865,7 +787,6 @@
         <item name="android:orientation">vertical</item>
         <item name="android:tag">bottomMenuItem</item>
     </style>
-
     <style name="EditBottomMenuIcon">
         <item name="android:layout_width">24dp</item>
         <item name="android:layout_height">24dp</item>
@@ -875,7 +796,6 @@
         <item name="android:tint">@color/white</item>
         <item name="android:tag">bottomMenuText</item>
     </style>
-
     <style name="EditBottomMenuLabel">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
@@ -888,7 +808,70 @@
         <item name="android:textSize">12sp</item>
         <item name="android:tag">bottomMenuText</item>
     </style>
+    <!--
+      App chrome = COUI Main Light (same contract as DuraSpeed Theme.DuraSpeed.COUI).
+      Keep overrides minimal so preference/list/spring tokens come from COUI.
+    -->
+    <style name="AppTheme" parent="@style/Theme.COUI.Main.Light">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
 
-    <!-- Band tracks stay visible at rest; retain COUI's own touch/release animation. -->
+        <item name="android:windowBackground">?attr/couiColorBackgroundWithCard</item>
+        <item name="android:statusBarColor">?attr/couiColorBackgroundWithCard</item>
+        <item name="android:navigationBarColor">?attr/couiColorBackgroundWithCard</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
 
+        <item name="android:colorAccent">?attr/couiColorPrimary</item>
+        <item name="colorAccent">?attr/couiColorPrimary</item>
+
+        <item name="preferenceTheme">@style/PreferenceThemeOverlay.COUITheme</item>
+
+        <!-- Product open/close transitions (COUI does not define these). -->
+        <item name="android:windowAnimationStyle">@style/AppAnimationStyle</item>
+        <item name="android:windowSoftInputMode">adjustPan</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="android:windowEnableSplitTouch">false</item>
+
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
+    <style name="Welcome.Theme" parent="@style/Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowBackground">@color/welcome_background_color</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowActionBarOverlay">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
+    <!--
+      Android 12+ always draws a system splash (launcher icon on a flat background).
+      Keep that splash blank/matching Welcome so only WelcomeView (custom splash) is visible.
+    -->
+    <style name="Welcome.LaunchTheme" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/welcome_background_color</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_transparent_icon</item>
+        <item name="windowSplashScreenAnimationDuration">0</item>
+        <item name="postSplashScreenTheme">@style/Welcome.Theme</item>
+        <item name="android:windowSplashScreenIconBackgroundColor" tools:targetApi="31">
+            @android:color/transparent
+        </item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
 </resources>

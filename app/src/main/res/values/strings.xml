@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="plurals_album">
+        <item quantity="one">%d Album</item>
+        <item quantity="other">%d Albums</item>
+    </plurals>
+    <plurals name="plurals_track">
+        <item quantity="one">%d Track</item>
+        <item quantity="other">%d Tracks</item>
+    </plurals>
+    <plurals name="plurals_folder_item">
+        <item quantity="one">%d Item</item>
+        <item quantity="other">%d Items</item>
+    </plurals>
     <string name="notification_previous_track">Previous track</string>
     <string name="notification_next_track">Next track</string>
     <string name="abc_searchview_description_clear">Clear query</string>
     <string name="accent_color">Accent color</string>
-    <string name="accent_color_default">Default</string>
     <string name="accent_theme_color">The accent theme color</string>
     <string name="add">Add</string>
     <string name="add_files">Add files</string>
@@ -290,7 +301,6 @@
     <string name="name_exist">The name already exists</string>
     <string name="new_list">New playlist</string>
     <string name="next_sentence">Another</string>
-    <string name="night_mode">Night mode</string>
     <string name="no_hidden_folders">No hidden files found</string>
     <string name="no_lrc_1">No lyrics found</string>
     <string name="no_music_enqueue">No songs in this playlist!</string>
@@ -477,9 +487,6 @@
     <string name="theme">Themes</string>
     <string name="theme_color">Theme color</string>
     <string name="themes_classify_all">All</string>
-    <string name="time_format_12">12 hours</string>
-    <string name="time_format_24">24 hours</string>
-    <string name="time_format_auto">Auto</string>
     <string name="time_forward_backward">Time to fast forward and backward</string>
     <string name="track_click_operation">Open nowplaying on play</string>
     <string name="track_click_operation_tip">Click tracks to open nowplaying page</string>
@@ -522,4 +529,27 @@
     <string name="playback_track_failed">Couldn\'t play: %1$s</string>
     <string name="playback_no_playable_music">No playable music available</string>
     <string name="playback_service_start_failed">Couldn\'t start music playback</string>
+    <string name="sample_text_00_00_00_c2138" translatable="false">00:00:00</string>
+    <string name="sample_text_0_f2832" translatable="false">(0)</string>
+    <string name="sample_text_02_30_eb0ac" translatable="false">02:30</string>
+    <string name="sample_text_00_00_22441" translatable="false">00:00</string>
+    <string name="sample_text_0_00_1ee7d" translatable="false">0:00</string>
+    <string name="sample_text_1_9999_61ba4" translatable="false">1-9999</string>
+    <string name="sample_text_15_f1abd" translatable="false">15</string>
+    <string name="sample_text_100_fae31" translatable="false" formatted="false">100%</string>
+    <string name="sample_text_6_153_a924c" translatable="false">(6/153)</string>
+    <string name="sample_text_0_1s_2f457">-0.1S</string>
+    <string name="sample_text_0_1s_2f33d">+0.1S</string>
+    <string name="sample_text_0db_128da" translatable="false">0dB</string>
+    <string name="sample_text_0_5x_141b9" translatable="false">0.5x</string>
+    <string name="sample_text_1_0x_23911" translatable="false">1.0x</string>
+    <string name="sample_text_1_5x_50dd3" translatable="false">1.5x</string>
+    <string name="sample_text_2_0x_6d9a0" translatable="false">2.0x</string>
+    <string name="sample_text_0_musics_397e7">0 tracks</string>
+    <string name="sample_text_0_433bd" translatable="false" formatted="false">0%</string>
+    <string name="sample_text_0_b6589" translatable="false">0</string>
+    <string name="sample_text_31_63266" translatable="false">31</string>
+    <string name="sample_text_111111_3d4f2" translatable="false">111111</string>
+    <string name="sample_text_60_e6c3d" translatable="false">60</string>
+    <string name="sample_text_50_e1822" translatable="false">50</string>
 </resources>

@@ -10,17 +10,15 @@ android {
     defaultConfig {
         minSdk = 24
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
-    }
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+}
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
+
         }
     }
     compileOptions {
@@ -40,6 +38,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.flexbox)
     implementation("com.github.albfernandez:juniversalchardet:2.5.0")
+
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

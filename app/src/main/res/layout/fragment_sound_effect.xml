@@ -37,7 +37,7 @@
                 <TextView
                     android:id="@+id/equalizer_volume_progress_des"
                     style="@style/EqualizerSliderValue"
-                    android:text="100%" />
+                    android:text="@string/sample_text_100_fae31" />
             </LinearLayout>
         </LinearLayout>
 
@@ -68,7 +68,7 @@
                 <TextView
                     android:id="@+id/equalizer_volume_boost_progress_des"
                     style="@style/EqualizerSliderValue"
-                    android:text="0%" />
+                    android:text="@string/sample_text_0_433bd" />
             </LinearLayout>
         </LinearLayout>
 
@@ -158,7 +158,7 @@
                 <TextView
                     android:id="@+id/equalizer_left_progress_des"
                     style="@style/EqualizerSliderValue"
-                    android:text="100%" />
+                    android:text="@string/sample_text_100_fae31" />
             </LinearLayout>
 
             <LinearLayout style="@style/EqualizerSliderRow">
@@ -175,7 +175,7 @@
                 <TextView
                     android:id="@+id/equalizer_right_progress_des"
                     style="@style/EqualizerSliderValue"
-                    android:text="100%" />
+                    android:text="@string/sample_text_100_fae31" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

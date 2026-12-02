@@ -62,7 +62,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:singleLine="true"
-                        android:text="02:30"
+                        android:text="@string/sample_text_02_30_eb0ac"
                         android:textColor="#ffffff"
                         android:textSize="46sp" />
 
@@ -119,7 +119,7 @@
                     android:layout_marginTop="@dimen/lock_margin_10dp"
                     android:layout_marginEnd="20dp"
                     android:singleLine="true"
-                    android:text="haha"
+                    android:text="@string/music_player"
                     android:textColor="#b7ffffff"
                     android:textSize="14sp" />
 
@@ -162,7 +162,7 @@
                         android:layout_width="40dp"
                         android:layout_height="wrap_content"
                         android:gravity="center_horizontal"
-                        android:text="00:00"
+                        android:text="@string/sample_text_00_00_22441"
                         android:textColor="#ffffff"
                         android:textSize="12sp" />
 
@@ -185,7 +185,7 @@
                         android:layout_width="40dp"
                         android:layout_height="wrap_content"
                         android:gravity="center_horizontal"
-                        android:text="0:00"
+                        android:text="@string/sample_text_0_00_1ee7d"
                         android:textColor="#ffffff"
                         android:textSize="12sp" />
                 </LinearLayout>

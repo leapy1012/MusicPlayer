@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <plurals name="plurals_album">
+        <item quantity="one">앨범 %d개</item>
+        <item quantity="other">앨범 %d개</item>
+    </plurals>
+    <plurals name="plurals_track">
+        <item quantity="one">트랙 %d개</item>
+        <item quantity="other">트랙 %d개</item>
+    </plurals>
     <string name="abc_searchview_description_clear">검색어 지우기</string>
     <string name="accent_color">강조 색상</string>
-    <string name="accent_color_default">기본</string>
     <string name="accent_theme_color">테마 강조 색상</string>
     <string name="add">추가</string>
     <string name="add_files">파일 추가</string>
@@ -288,7 +295,6 @@
     <string name="name_exist">이름이 이미 있습니다</string>
     <string name="new_list">새 재생목록</string>
     <string name="next_sentence">다른 문장</string>
-    <string name="night_mode">야간 모드</string>
     <string name="no_hidden_folders">숨긴 파일을 찾을 수 없음</string>
     <string name="no_lrc_1">가사를 찾을 수 없음</string>
     <string name="no_music_enqueue">이 재생목록에 노래가 없습니다!</string>
@@ -473,9 +479,6 @@
     <string name="theme">테마</string>
     <string name="theme_color">테마 색상</string>
     <string name="themes_classify_all">전체</string>
-    <string name="time_format_12">12시간제</string>
-    <string name="time_format_24">24시간제</string>
-    <string name="time_format_auto">자동</string>
     <string name="time_forward_backward">빨리 감기/되감기 시간</string>
     <string name="track_click_operation">재생 시 지금 재생 중 열기</string>
     <string name="track_click_operation_tip">트랙을 누르면 지금 재생 중 페이지 열기</string>
@@ -518,4 +521,12 @@
     <string name="playback_track_failed">재생할 수 없습니다: %1$s</string>
     <string name="playback_no_playable_music">재생할 수 있는 음악이 없습니다</string>
     <string name="playback_service_start_failed">음악 재생을 시작할 수 없습니다</string>
+    <plurals name="plurals_folder_item"><item quantity="other">%d개 항목</item></plurals>
+    <string name="notification_previous_track">이전 곡</string>
+    <string name="notification_next_track">다음 곡</string>
+    <string name="show_directory">폴더 표시</string>
+    <string name="see_all">모두 보기</string>
+    <string name="sample_text_0_1s_2f457">-0.1초</string>
+    <string name="sample_text_0_1s_2f33d">+0.1초</string>
+    <string name="sample_text_0_musics_397e7">0곡</string>
 </resources>

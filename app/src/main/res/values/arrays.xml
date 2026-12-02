@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <array name="default_playlist">
         <item>@string/favorite</item>
         <item>@string/default_playlist</item>
@@ -38,51 +38,45 @@
         <item>@string/equalizer_reverb_large_hall</item>
         <item>@string/equalizer_reverb_plate</item>
     </array>
-
     <array name="search_lyric_array">
         <item>@string/related_lyrics</item>
         <item>@string/all_lyrics</item>
     </array>
-
-    <string-array name="settings_queue_for_searching_entries">
+    <string-array name="settings_queue_for_searching_entries" translatable="false">
         <item>@string/queue_all_songs</item>
         <item>@string/queue_search_result</item>
     </string-array>
-    <string-array name="settings_queue_for_searching_values">
+    <string-array name="settings_queue_for_searching_values" translatable="false">
         <item>0</item>
         <item>1</item>
     </string-array>
-
-    <string-array name="settings_replay_gain_mode_entries">
+    <string-array name="settings_replay_gain_mode_entries" translatable="false">
         <item>@string/replay_gain_none</item>
         <item>@string/replay_gain_track</item>
         <item>@string/replay_gain_album</item>
     </string-array>
-    <string-array name="settings_replay_gain_mode_values">
+    <string-array name="settings_replay_gain_mode_values" translatable="false">
         <item>0</item>
         <item>1</item>
         <item>2</item>
     </string-array>
-
-    <string-array name="settings_playlist_add_position_entries">
+    <string-array name="settings_playlist_add_position_entries" translatable="false">
         <item>@string/add_music_position_top</item>
         <item>@string/add_music_position_end</item>
     </string-array>
-    <string-array name="settings_playlist_add_position_values">
+    <string-array name="settings_playlist_add_position_values" translatable="false">
         <item>0</item>
         <item>1</item>
     </string-array>
-
-    <string-array name="settings_lock_background_entries">
+    <string-array name="settings_lock_background_entries" translatable="false">
         <item>@string/lock_screen_theme</item>
         <item>@string/lock_screen_artwork</item>
     </string-array>
-    <string-array name="settings_lock_background_values">
+    <string-array name="settings_lock_background_values" translatable="false">
         <item>0</item>
         <item>1</item>
     </string-array>
-
-    <string-array name="settings_playlist_limit_entries">
+    <string-array name="settings_playlist_limit_entries" translatable="false">
         <item>@string/playlist_limit_day</item>
         <item>@string/playlist_limit_week</item>
         <item>@string/playlist_limit_month</item>
@@ -92,9 +86,4 @@
         <item>@string/playlist_limit_forever</item>
         <item>@string/playlist_limit_custom</item>
     </string-array>
-<!--    <array name="time_format_array">-->
-<!--        <item>@string/time_format_12</item>-->
-<!--        <item>@string/time_format_24</item>-->
-<!--        <item>@string/time_format_auto</item>-->
-<!--    </array>-->
 </resources>
