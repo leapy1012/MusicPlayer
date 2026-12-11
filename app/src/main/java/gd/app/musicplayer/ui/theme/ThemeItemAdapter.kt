@@ -154,8 +154,10 @@ class ThemeItemAdapter(
 
                 ThemeItemMapper.BLACK_THEME_TOKEN -> {
                     Glide.with(binding.themeImage).clear(binding.themeImage)
-                    // Match DarkThemePalette solid night surface.
-                    binding.themeImage.setImageDrawable(ColorDrawable(DARK_THEME_SURFACE))
+                    // Use the COUI Dark token even when this chooser is in light mode.
+                    binding.themeImage.setImageDrawable(ColorDrawable(binding.root.context.getColor(
+                        com.coui.appcompat.R.color.coui_color_background_with_card_dark
+                    )))
                 }
 
                 else -> {
@@ -226,6 +228,5 @@ class ThemeItemAdapter(
         private const val PAYLOAD_SELECTION = "payload_selection"
         /** Matches LightThemePalette / coui_color_background_with_card_light. */
         private const val LIGHT_THEME_SURFACE = 0xFFF0F1F2.toInt()
-        private const val DARK_THEME_SURFACE = -14540254
     }
 }

@@ -111,7 +111,7 @@ class PlaybackQueueBottomSheetFragment : BaseBottomSheetDialogFragment() {
 
     private fun paintSheetChrome() {
         val palette = themeRepo.getCorePalette()
-        val content = DialogSurfaceColors.contentColor(palette)
+        val content = DialogSurfaceColors.contentColor(binding.root.context, palette)
         val divider = if (DialogSurfaceColors.usesLightPlate(palette)) {
             0x1F000000
         } else {
@@ -428,7 +428,7 @@ private class QueueAdapter(
             accentColor: Int
         ) {
             boundIsCurrent = isCurrent
-            val content = DialogSurfaceColors.contentColor(palette)
+            val content = DialogSurfaceColors.contentColor(itemView.context, palette)
             val secondary = if (DialogSurfaceColors.usesLightPlate(palette)) {
                 ColorUtils.setAlphaComponent(content, 0x8A)
             } else {
@@ -447,7 +447,7 @@ private class QueueAdapter(
             palette: ThemePalette,
             accentColor: Int
         ) {
-            val content = DialogSurfaceColors.contentColor(palette)
+            val content = DialogSurfaceColors.contentColor(itemView.context, palette)
             val chrome = ColorStateList.valueOf(content)
             val isFavorite = music.isFavorite()
             binding.currentListFavorite.isSelected = isFavorite

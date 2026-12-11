@@ -1,5 +1,6 @@
 package gd.app.musicplayer.core.designsystem.theme
 
+import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.view.View
@@ -8,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.widget.ImageViewCompat
 import androidx.core.widget.TextViewCompat
+import com.coui.appcompat.R as CouiR
 import gd.app.musicplayer.core.designsystem.drawable.roundedProgressDrawable
 import gd.app.musicplayer.core.designsystem.view.SeekBar
 import gd.app.musicplayer.core.designsystem.view.SelectBox
@@ -21,7 +23,11 @@ import gd.app.musicplayer.core.designsystem.view.SelectBox
  */
 object DialogSurfaceColors {
 
-    fun contentColor(palette: ThemePalette): Int {
+    fun contentColor(context: Context, palette: ThemePalette): Int {
+        if (palette.getThemeType() == ThemeManager.THEME_TYPE_DARK) {
+            return resolveDarkCouiColor(context, CouiR.attr.couiColorPrimaryNeutral,
+                CouiR.color.coui_color_primary_neutral_dark)
+        }
         val lightPlate = usesLightPlate(palette)
         return if (lightPlate) {
             val candidate = palette.dialogTitleColor
@@ -49,7 +55,13 @@ object DialogSurfaceColors {
     fun paintSeekBar(seekBar: SeekBar, palette: ThemePalette) {
         val lightPlate = usesLightPlate(palette)
         val accent = palette.accentColor
-        val track = if (lightPlate) 0x26000000 else 0x40FFFFFF
+        val track = when {
+            palette.getThemeType() == ThemeManager.THEME_TYPE_DARK ->
+                resolveDarkCouiColor(seekBar.context, CouiR.attr.couiColorControls,
+                    CouiR.color.coui_color_controls_dark)
+            lightPlate -> 0x26000000
+            else -> 0x40FFFFFF
+        }
         val radius = (seekBar.resources.displayMetrics.density * 20f).toInt()
         seekBar.setProgressDrawable(
             roundedProgressDrawable(
@@ -72,7 +84,7 @@ object DialogSurfaceColors {
         skip: ((View) -> Boolean)? = null,
     ) {
         if (root == null) return
-        val colors = ColorStateList.valueOf(contentColor(palette))
+        val colors = ColorStateList.valueOf(contentColor(root.context, palette))
         val lightPlate = usesLightPlate(palette)
         paintTree(root, colors, lightPlate, skip)
     }

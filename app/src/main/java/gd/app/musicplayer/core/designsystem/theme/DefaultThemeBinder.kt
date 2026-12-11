@@ -12,6 +12,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
 import androidx.core.graphics.ColorUtils
+import com.coui.appcompat.R as CouiR
 import gd.app.musicplayer.R
 import gd.app.musicplayer.core.designsystem.drawable.defaultWithDisabledDrawable
 import gd.app.musicplayer.core.designsystem.drawable.disabledSelectedDefaultColors
@@ -42,6 +43,9 @@ class DefaultThemeBinder : ThemeViewBinder {
     ): Boolean {
         val tag = payload as? String ?: return false
         val theme = ThemeBindContext.from(palette)
+        val type = palette.getThemeType()
+        val isCouiDark = type == ThemeManager.THEME_TYPE_DARK
+        val usesCouiColors = isCouiDark || type == ThemeManager.THEME_TYPE_LIGHT
         return when (tag) {
             ThemeTags.Core.ACTIVITY_BACKGROUND -> {
                 view.background = palette.getActivityBackgroundDrawable(view.context)
@@ -67,18 +71,27 @@ class DefaultThemeBinder : ThemeViewBinder {
             }
 
             ThemeTags.Core.TITLE_BACKGROUND_COLOR -> {
-                view.setBackgroundColor(palette.headerOverlayColor)
+                if (isCouiDark) {
+                    view.background = palette.getHeaderBackgroundDrawable(view.context)
+                } else {
+                    view.setBackgroundColor(palette.headerOverlayColor)
+                }
                 true
             }
 
             ThemeTags.Core.CONTENT_BACKGROUND -> {
-                applyContentBackground(view, theme.contentOverlay, theme.rippleColor)
+                val ripple = if (isCouiDark) darkPressColor(view.context) else theme.rippleColor
+                applyContentBackground(view, if (isCouiDark) Color.TRANSPARENT else theme.contentOverlay, ripple)
                 true
             }
 
             ThemeTags.Core.BOTTOM_CONTROL_BACKGROUND -> {
                 val panel = view.parent as? View
-                when (palette.getThemeType()) {
+                when (type) {
+                    ThemeManager.THEME_TYPE_DARK -> {
+                        view.background = palette.getActivityBackgroundDrawable(view.context)
+                        panel?.elevation = 0f
+                    }
                     ThemeManager.THEME_TYPE_LIGHT -> {
                         // Match the page wash so the mini bar doesn't read as a gray card.
                         view.setBackgroundColor(
@@ -104,39 +117,22 @@ class DefaultThemeBinder : ThemeViewBinder {
                 true
             }
 
-            ThemeTags.Core.BOTTOM_CONTROL_DIVIDER -> {
-                if (palette.getThemeType() == ThemeManager.THEME_TYPE_LIGHT) {
-                    view.setBackgroundColor(
-                        resolveCouiColor(
-                            view,
-                            com.coui.appcompat.R.attr.couiColorDivider,
-                            0x1F000000,
-                        )
-                    )
-                } else {
-                    view.setBackgroundColor(Color.TRANSPARENT)
-                }
-                true
-            }
-
-            // Original decoded: bottomDivider above edit/selection action bar.
+            ThemeTags.Core.BOTTOM_CONTROL_DIVIDER,
             ThemeTags.Core.BOTTOM_DIVIDER -> {
-                when (palette.getThemeType()) {
-                    ThemeManager.THEME_TYPE_LIGHT -> view.setBackgroundColor(
-                        resolveCouiColor(
-                            view,
-                            com.coui.appcompat.R.attr.couiColorDivider,
-                            0x1F000000,
-                        )
-                    )
-                    else -> view.setBackgroundColor(0x33FFFFFF)
+                val divider = when {
+                    isCouiDark -> resolveDarkCouiColor(view.context, CouiR.attr.couiColorDivider,
+                        CouiR.color.coui_color_divider_dark)
+                    usesCouiColors -> resolveCouiColor(view, CouiR.attr.couiColorDivider, 0x1F000000)
+                    tag == ThemeTags.Core.BOTTOM_CONTROL_DIVIDER -> Color.TRANSPARENT
+                    else -> 0x33FFFFFF
                 }
+                view.setBackgroundColor(divider)
                 true
             }
 
             ThemeTags.Navigation.TOOLBAR -> {
                 if (view !is Toolbar) return false
-                val iconColor = if (palette.getThemeType() == ThemeManager.THEME_TYPE_LIGHT) {
+                val iconColor = if (usesCouiColors) {
                     resolveCouiColor(
                         view,
                         com.coui.appcompat.R.attr.couiColorPrimaryNeutral,
@@ -145,7 +141,12 @@ class DefaultThemeBinder : ThemeViewBinder {
                 } else {
                     theme.titleColor
                 }
-                bindToolbar(view, iconColor)
+                bindToolbar(view, iconColor, if (isCouiDark) {
+                    resolveDarkCouiColor(view.context, CouiR.attr.couiColorSecondNeutral,
+                        CouiR.color.coui_color_secondary_neutral_dark)
+                } else {
+                    ColorUtils.setAlphaComponent(iconColor, ThemeBindDefaults.TEXT_SECONDARY_ALPHA)
+                })
                 if (view is com.coui.appcompat.toolbar.COUIToolbar) {
                     view.setIsTitleCenterStyle(false)
                     view.couiTitleTextView?.textAlignment = View.TEXT_ALIGNMENT_VIEW_START
@@ -155,7 +156,8 @@ class DefaultThemeBinder : ThemeViewBinder {
 
             // Original decoded: bottomMenuItem → press wash on each edit action.
             ThemeTags.Navigation.BOTTOM_MENU_ITEM -> {
-                val ripple = when (palette.getThemeType()) {
+                val ripple = when (type) {
+                    ThemeManager.THEME_TYPE_DARK -> darkPressColor(view.context)
                     ThemeManager.THEME_TYPE_LIGHT -> 0x1A000000
                     else -> 0x26FFFFFF
                 }
@@ -165,7 +167,7 @@ class DefaultThemeBinder : ThemeViewBinder {
             }
 
             ThemeTags.Text.ITEM_TEXT_COLOR -> {
-                val color = if (palette.getThemeType() == ThemeManager.THEME_TYPE_LIGHT) {
+                val color = if (usesCouiColors) {
                     resolveCouiColor(
                         view,
                         com.coui.appcompat.R.attr.couiColorPrimaryNeutral,
@@ -179,7 +181,7 @@ class DefaultThemeBinder : ThemeViewBinder {
             }
 
             ThemeTags.Text.ITEM_TEXT_SECONDARY -> {
-                val color = if (palette.getThemeType() == ThemeManager.THEME_TYPE_LIGHT) {
+                val color = if (usesCouiColors) {
                     resolveCouiColor(
                         view,
                         com.coui.appcompat.R.attr.couiColorSecondNeutral,
@@ -196,7 +198,7 @@ class DefaultThemeBinder : ThemeViewBinder {
             // Light → COUI neutral; pictured/dark → white over the translucent action wash.
             ThemeTags.Text.BOTTOM_MENU_TEXT,
             ThemeTags.Text.BOTTOM_MENU_ICON -> {
-                val color = if (palette.getThemeType() == ThemeManager.THEME_TYPE_LIGHT) {
+                val color = if (usesCouiColors) {
                     resolveCouiColor(
                         view,
                         com.coui.appcompat.R.attr.couiColorPrimaryNeutral,
@@ -231,6 +233,8 @@ class DefaultThemeBinder : ThemeViewBinder {
                 }
                 view.setThumbColor(thumbColor)
                 val track = when {
+                    isCouiDark -> resolveDarkCouiColor(view.context, CouiR.attr.couiColorControls,
+                        CouiR.color.coui_color_controls_dark)
                     isMiniHairline && isLight -> Color.WHITE
                     isMiniHairline -> 0x99FFFFFF.toInt() // soft white remaining on pictured/dark
                     themeType == ThemeManager.THEME_TYPE_PICTURE -> 0x40FFFFFF
@@ -309,6 +313,10 @@ class DefaultThemeBinder : ThemeViewBinder {
         }
     }
 
+    private fun darkPressColor(context: Context): Int =
+        resolveDarkCouiColor(context, CouiR.attr.couiColorPressBackground,
+            CouiR.color.coui_color_press_background_dark)
+
     private fun resolveCouiColor(view: View, attr: Int, fallback: Int): Int {
         val typed = view.context.obtainStyledAttributes(intArrayOf(attr))
         val color = typed.getColor(0, fallback)
@@ -345,12 +353,10 @@ class DefaultThemeBinder : ThemeViewBinder {
         }
     }
 
-    private fun bindToolbar(toolbar: Toolbar, color: Int) {
+    private fun bindToolbar(toolbar: Toolbar, color: Int, subtitleColor: Int) {
         toolbar.setBackgroundColor(Color.TRANSPARENT)
         toolbar.setTitleTextColor(color)
-        toolbar.setSubtitleTextColor(
-            ColorUtils.setAlphaComponent(color, ThemeBindDefaults.TEXT_SECONDARY_ALPHA),
-        )
+        toolbar.setSubtitleTextColor(subtitleColor)
         toolbar.navigationIcon?.mutate()?.setTint(color)
         toolbar.overflowIcon?.mutate()?.setTint(color)
         for (index in 0 until toolbar.menu.size()) {

@@ -196,7 +196,7 @@ abstract class BaseBottomGridMenuDialog : BaseBottomRecyclerMenuDialog() {
      * Do not trust activity COUI tokens alone (Dark chrome overlay can leave LabelPrimary white).
      */
     private fun dialogContentColor(palette: ThemePalette): Int {
-        return DialogSurfaceColors.contentColor(palette)
+        return DialogSurfaceColors.contentColor(requireContext(), palette)
     }
 
     protected open fun calculateTitleMaxWidth(configuration: Configuration): Int {

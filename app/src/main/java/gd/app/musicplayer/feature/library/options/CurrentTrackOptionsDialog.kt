@@ -186,7 +186,7 @@ class CurrentTrackOptionsDialog : BaseBottomGridMenuDialog() {
     private fun applyVolumeChrome() {
         val palette = themeEngine.currentTheme()
         volumeSeekBar?.let { DialogSurfaceColors.paintSeekBar(it, palette) }
-        val content = DialogSurfaceColors.contentColor(palette)
+        val content = DialogSurfaceColors.contentColor(requireContext(), palette)
         volumeText?.setTextColor(content)
         volumeIcon?.let { icon ->
             applyDialogItemStyle(icon, content)
