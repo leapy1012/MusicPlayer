@@ -19,7 +19,7 @@ import gd.app.musicplayer.playback.service.MusicPlaybackService
 import gd.app.musicplayer.ui.shell.MainActivity
 
 class PlaybackNotificationController(
-    private val service: Service,
+    private val service: MusicPlaybackService,
     private val notificationManager: NotificationManager,
     private val mediaSessionTokenProvider: () -> android.media.session.MediaSession.Token?,
     private val currentMusicProvider: () -> Music?,
@@ -288,6 +288,7 @@ class PlaybackNotificationController(
 
     private fun tryStartForeground(notification: Notification): Boolean {
         return try {
+            service.ensureStartedForForegroundPlayback()
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 service.startForeground(
                     NOTIFICATION_ID,

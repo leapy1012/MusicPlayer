@@ -3,6 +3,7 @@ package gd.app.musicplayer.playback.service
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import androidx.core.content.ContextCompat
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.session.MediaSession
 import androidx.media3.session.MediaLibraryService
@@ -193,6 +194,8 @@ class MusicPlaybackService : MediaLibraryService() {
     // Android service lifecycle
     // ---------------------------------------------------------------------
 
+    private var hasStartRequest = false
+
     override fun onCreate() {
         super.onCreate()
 
@@ -223,11 +226,21 @@ class MusicPlaybackService : MediaLibraryService() {
         }
     }
 
+    /** Browser clients bind the service. Keep playback running when the last client unbinds. */
+    internal fun ensureStartedForForegroundPlayback() {
+        if (hasStartRequest) return
+        val intent = Intent(this, MusicPlaybackService::class.java)
+            .setAction(MediaLibraryService.SERVICE_INTERFACE)
+        ContextCompat.startForegroundService(this, intent)
+        hasStartRequest = true
+    }
+
     override fun onStartCommand(
         intent: Intent?,
         flags: Int,
         startId: Int
     ): Int {
+        hasStartRequest = true
         super.onStartCommand(
             intent,
             flags,

@@ -76,7 +76,7 @@ internal class PlaybackLibrarySessionCallback(private val service: MusicPlayback
         startIndex: Int,
         startPositionMs: Long
     ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
-        return libraryFuture { service.resolvePlaybackResumption() }
+        return libraryFuture { service.resolveRequestedMediaItems() }
     }
 
     override fun onCustomCommand(
@@ -153,7 +153,7 @@ internal class PlaybackLibrarySessionCallback(private val service: MusicPlayback
         mediaSession: MediaSession,
         controller: MediaSession.ControllerInfo
     ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
-        return libraryFuture { service.resolvePlaybackResumption() }
+        return libraryFuture { service.readPlaybackResumption() }
     }
 
     override fun onMediaButtonEvent(

@@ -13,11 +13,26 @@ import kotlinx.coroutines.launch
 internal suspend fun MusicPlaybackService.loadPlaybackCandidate(): RestoredPlayback? =
     resumeLoader.load(includeLibraryFallback = true)
 
-internal suspend fun MusicPlaybackService.recentPlaybackItem(): MediaItem? {
-    val candidate = loadPlaybackCandidate() ?: return null
-    val item = candidate.queue[candidate.index].toMediaItemOrNull() ?: return null
-    return item.buildUpon().setMediaMetadata(item.mediaMetadata.buildUpon()
-        .setIsBrowsable(false).setIsPlayable(true).setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC).build()).build()
+internal suspend fun MusicPlaybackService.recentPlaybackItem(): MediaItem? =
+    loadPlaybackCandidate()?.toPlayableBrowserItem()
+
+// Media3 also calls the playback-resumption callback when SystemUI only asks for recent metadata.
+internal suspend fun MusicPlaybackService.readPlaybackResumption(): MediaSession.MediaItemsWithStartPosition {
+    val candidate = loadPlaybackCandidate()
+        ?: throw UnsupportedOperationException("No playable music available.")
+    val item = candidate.toPlayableBrowserItem()
+        ?: throw UnsupportedOperationException("No playable music available.")
+    return MediaSession.MediaItemsWithStartPosition(listOf(item), 0, candidate.positionMs)
+}
+
+private fun RestoredPlayback.toPlayableBrowserItem(): MediaItem? {
+    val item = queue.getOrNull(index)?.toMediaItemOrNull() ?: return null
+    val metadata = item.mediaMetadata.buildUpon()
+        .setIsBrowsable(false)
+        .setIsPlayable(true)
+        .setMediaType(MediaMetadata.MEDIA_TYPE_MUSIC)
+        .build()
+    return item.buildUpon().setMediaMetadata(metadata).build()
 }
 
 internal suspend fun MusicPlaybackService.ensurePlaybackReady(): Boolean {
@@ -42,7 +57,7 @@ internal suspend fun MusicPlaybackService.ensurePlaybackReady(): Boolean {
     return true
 }
 
-internal suspend fun MusicPlaybackService.resolvePlaybackResumption(): MediaSession.MediaItemsWithStartPosition {
+internal suspend fun MusicPlaybackService.resolveRequestedMediaItems(): MediaSession.MediaItemsWithStartPosition {
     val request = playbackRequests.play()
     if (!ensurePlaybackReady()) throw UnsupportedOperationException("No playable music available.")
     if (!playbackRequests.isCurrent(request)) throw CancellationException("Playback was cancelled")
