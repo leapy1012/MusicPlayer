@@ -3,22 +3,44 @@ package gd.app.musicplayer.domain.usecase.database
 import gd.app.musicplayer.core.datastore.AppStartupPreferenceDataStore
 import gd.app.musicplayer.core.mediastore.MediaStoreLibraryObserver
 import gd.app.musicplayer.domain.repository.DatabaseStartupGateway
+import android.util.Log
+import gd.app.musicplayer.di.ApplicationScope
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import javax.inject.Singleton
 
-/**
- * Cold-start bootstrap matching original Welcome / [BMusicActivity.d1]:
- * - schedule MediaStore sync (non-blocking)
- * - run only light one-shot DB work on the splash path
- */
+/** Schedules library indexing and one-time database setup outside the first draw. */
 @Singleton
 class RunMusicDatabaseStartupSyncUseCase @Inject constructor(
     private val appStartupPreferenceDataStore: AppStartupPreferenceDataStore,
     private val databaseStartupGateway: DatabaseStartupGateway,
-    private val mediaStoreLibraryObserver: MediaStoreLibraryObserver
+    private val mediaStoreLibraryObserver: MediaStoreLibraryObserver,
+    @param:ApplicationScope private val appScope: CoroutineScope,
 ) {
 
-    suspend operator fun invoke() {
+    private var startupJob: Job? = null
+    @Volatile private var startupComplete = false
+
+    @Synchronized
+    fun schedule() {
+        if (startupComplete || startupJob?.isActive == true) return
+        startupJob = appScope.launch(Dispatchers.IO) {
+            try {
+                syncDatabase()
+                startupComplete = true
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                Log.e("MusicStartup", "Could not complete database startup", failure)
+            }
+        }
+    }
+
+    private suspend fun syncDatabase() {
         // Original m.c().f(): schedule only — never await MediaStore → DB.
         mediaStoreLibraryObserver.scheduleSync()
 

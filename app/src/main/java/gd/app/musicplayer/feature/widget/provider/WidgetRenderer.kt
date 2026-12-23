@@ -33,7 +33,7 @@ import gd.app.musicplayer.feature.widget.WidgetConfig
 import gd.app.musicplayer.feature.widget.WidgetConfigActivity
 import gd.app.musicplayer.feature.widget.shouldUseDarkForeground
 import gd.app.musicplayer.feature.widget.WidgetQueueService
-import gd.app.musicplayer.ui.WelcomeActivity
+import gd.app.musicplayer.ui.shell.MainActivity
 import java.io.File
 import java.io.InputStream
 import kotlin.math.roundToInt
@@ -365,7 +365,7 @@ internal object WidgetRenderer {
         // Original e7.g.t -> w7.i0.c: use the launcher entry without forcing the player open.
         val mainIntent = Intent(Intent.ACTION_MAIN).apply {
             addCategory(Intent.CATEGORY_LAUNCHER)
-            setClass(context, WelcomeActivity::class.java)
+            setClassName(context.packageName, MainActivity.LAUNCHER_CLASS)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED or
                 Intent.FLAG_INCLUDE_STOPPED_PACKAGES
         }

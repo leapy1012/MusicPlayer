@@ -29,7 +29,9 @@ import gd.app.musicplayer.databinding.ActivityMainBinding
 import gd.app.musicplayer.domain.model.Music
 import gd.app.musicplayer.domain.model.MusicSet
 import gd.app.musicplayer.domain.usecase.library.GetTracksUseCase
+import gd.app.musicplayer.domain.usecase.database.RunMusicDatabaseStartupSyncUseCase
 import gd.app.musicplayer.domain.usecase.scan.SyncMediaStoreLibraryUseCase
+import gd.app.musicplayer.ui.StartupPermissionActivity
 import gd.app.musicplayer.feature.home.MainFragment
 import gd.app.musicplayer.playback.PlaybackController
 import gd.app.musicplayer.ui.common.base.BasePlayerSheetActivity
@@ -43,6 +45,7 @@ class MainActivity : BasePlayerSheetActivity() {
 
     companion object {
         private const val STATE_SHOW_MENU = "show_menu"
+        const val LAUNCHER_CLASS = "gd.app.musicplayer.ui.WelcomeActivity"
         const val EXTRA_EXPAND_PLAYER = "gd.app.musicplayer.extra.EXPAND_PLAYER"
 
         fun start(
@@ -66,6 +69,7 @@ class MainActivity : BasePlayerSheetActivity() {
     @Inject lateinit var quitCoordinator: gd.app.musicplayer.playback.shutdown.PlaybackQuitCoordinator
     @Inject lateinit var playbackController: PlaybackController
     @Inject lateinit var getTracksUseCase: GetTracksUseCase
+    @Inject lateinit var runMusicDatabaseStartupSync: RunMusicDatabaseStartupSyncUseCase
     @Inject lateinit var syncMediaStoreLibraryUseCase: SyncMediaStoreLibraryUseCase
     @Inject lateinit var materialDialogConfigFactory: MaterialDialogConfigFactory
 
@@ -84,11 +88,17 @@ class MainActivity : BasePlayerSheetActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        if (openPermissionGateIfNeeded(intent)) {
+            finish()
+            return
+        }
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         initializeMainUi(savedInstanceState)
         setupPlayerSheet()
+        if (hasAudioPermission()) runMusicDatabaseStartupSync.schedule()
         handleExternalAudioIntent(intent)
         handlePlayerSheetIntent(intent)
     }
@@ -233,15 +243,28 @@ class MainActivity : BasePlayerSheetActivity() {
         }
     }
 
+    private fun openPermissionGateIfNeeded(intent: Intent): Boolean {
+        if (intent.component?.className != LAUNCHER_CLASS) return false
+        if (hasAudioPermission() && hasNotificationPermission()) return false
+
+        val gate = Intent(intent).setClass(this, StartupPermissionActivity::class.java)
+        gate.flags = gate.flags and Intent.FLAG_ACTIVITY_NO_ANIMATION
+        startActivity(gate)
+        return true
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (openPermissionGateIfNeeded(intent) || !::binding.isInitialized) return
         setIntent(intent)
         handleExternalAudioIntent(intent)
         handlePlayerSheetIntent(intent)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putBoolean(STATE_SHOW_MENU, navigationDrawer.isDrawerOpen(GravityCompat.START))
+        if (::navigationDrawer.isInitialized) {
+            outState.putBoolean(STATE_SHOW_MENU, navigationDrawer.isDrawerOpen(GravityCompat.START))
+        }
         super.onSaveInstanceState(outState)
     }
 
